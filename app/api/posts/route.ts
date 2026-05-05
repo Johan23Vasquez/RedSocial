@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import getDb from "../../../lib/db";
+import getDb from "../../../lib/blogDb";
 import { revalidateTag } from "next/cache";
 
 export async function GET() {
@@ -41,6 +41,6 @@ export async function POST(req: NextRequest) {
   ).run(author, content.trim(), image_url);
 
   const newPost = db.prepare(`SELECT * FROM posts WHERE id = ?`).get(result.lastInsertRowid);
-  revalidateTag("posts");
+ revalidateTag("posts", "page");
   return NextResponse.json(newPost, { status: 201 });
 }
